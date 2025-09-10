@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Publishers - Library App{% endblock %}
+{% block content %}
+<h1 class="mb-4">🏢 Publishers</h1>
+
+<div class="row">
+  {% for publisher in publishers %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ publisher.name }}</h5>
+          {% if publisher.website %}
+            <p class="card-text">
+              <a href="{{ publisher.website }}" target="_blank" rel="noopener">Website 🌐</a>
+            </p>
+          {% endif %}
+          {% if publisher.email %}
+            <p class="card-text"><small class="text-muted">{{ publisher.email }}</small></p>
+          {% endif %}
+          <a href="{% url 'publisher_detail' publisher.id %}" class="btn btn-primary">View Details 👀</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> No publishers available yet. 📭
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+{% if publishers.has_other_pages %}
+<nav aria-label="Pagination">
+  <ul class="pagination justify-content-center">
+    {% if publishers.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ publishers.previous_page_number }}">« Prev</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">« Prev</span></li>
+    {% endif %}
+
+    <li class="page-item disabled">
+      <span class="page-link">Page {{ publishers.number }} of {{ publishers.paginator.num_pages }}</span>
+    </li>
+
+    {% if publishers.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ publishers.next_page_number }}">Next »</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Next »</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

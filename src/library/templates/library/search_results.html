@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1 class="mb-4">🔍 Search results for: “{{ q }}”</h1>
+
+{% if not q %}
+<div class="alert alert-info">Type something in the search box above.</div>
+{% else %}
+
+<h3 class="mt-4">📚 Books</h3>
+<ul class="list-group mb-4">
+  {% for b in books %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>
+        <a href="{% url 'book_detail' b.id %}">{{ b.title }}</a>
+        <small class="text-muted">by {{ b.author.name }}</small>
+      </span>
+      <small class="text-muted">ISBN: {{ b.isbn }}</small>
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">No books.</li>
+  {% endfor %}
+</ul>
+
+<h3>👨‍🎨 Authors</h3>
+<ul class="list-group mb-4">
+  {% for a in authors %}
+    <li class="list-group-item">
+      <a href="{% url 'author_detail' a.id %}">{{ a.name }}</a>
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">No authors.</li>
+  {% endfor %}
+</ul>
+
+<h3>🏷️ Categories</h3>
+<ul class="list-group mb-4">
+  {% for c in categories %}
+    <li class="list-group-item">
+      <a href="{% url 'category_detail' c.slug %}">{{ c.name }}</a>
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">No categories.</li>
+  {% endfor %}
+</ul>
+
+<h3>🏢 Publishers</h3>
+<ul class="list-group mb-4">
+  {% for p in publishers %}
+    <li class="list-group-item">
+      <a href="{% url 'publisher_detail' p.id %}">{{ p.name }}</a>
+    </li>
+  {% empty %}
+    <li class="list-group-item text-muted">No publishers.</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
